@@ -1,0 +1,15 @@
+const User = require ('../mopdel/user.model')
+
+exports.list = (req, res) => {
+    const users = User.findAll()
+    res.json(users)
+}
+exports.create = (req, res) =>{
+    const {name, email} = req.body
+    if (!name || !email) {
+        return res.status(400).json({error:'Name and email required'})
+
+    }
+    const user = User.create ({name, email})
+    res.status (201).json(user)
+}
